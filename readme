@@ -1,0 +1,14 @@
+Bài 4: Hệ thống Đăng ký & Gửi Email (Cơ bản)
+Mục tiêu: Chuyển đổi từ xử lý đồng bộ (Synchronous) sang bất đồng bộ (Asynchronous).
+
+Kịch bản: Khi User đăng ký tài khoản qua API.
+
+Luồng xử lý:
+
+API: Lưu thông tin User vào MySQL.
+
+Producer: Đẩy một Message vào Kafka topic user-registered (chứa email, tên).
+
+Worker (Consumer): Chạy ngầm, lắng nghe topic để giả lập gửi email chào mừng.
+
+Yêu cầu Golang: Sử dụng Goroutine để việc đẩy tin nhắn vào Kafka không làm chậm tốc độ phản hồi của API chính.
